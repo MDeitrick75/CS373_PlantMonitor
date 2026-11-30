@@ -19,16 +19,16 @@ MonoBehaviour:
   thirstyLeafColor: {r: 0.85, g: 0.8, b: 0.3, a: 1}
   wetSoilColor: {r: 0.25, g: 0.16, b: 0.1, a: 1}
   drySoilColor: {r: 0.65, g: 0.52, b: 0.38, a: 1}
-  growthRate: 0
-  plantWaterVolume: 0
-  plantWaterStorageVolume: 0
-  potVolume: 0
-  waterConsumptionPerDay: 0
+  growthRate: 0.2
+  plantWaterVolume: 0.3
+  plantWaterStorageVolume: 0.1
+  potVolume: 0.5
+  waterConsumptionPerDay: 0.05
   decay: 0.1
-  expectedPlantHeight: {x: 0, y: 0}
-  expectedLightIntensity: 0.4
+  expectedPlantHeight: {x: 72, y: 144}
+  expectedLightIntensity: 0.75
   bExpectedIndirectLight: 1
-  expectedTempuratureRange: {x: 0, y: 0}
-  expectedRepotFrequency: 0
-  expectedWaterFrequency: 0
-  expectedHumidity: 0
+  expectedTempuratureRange: {x: 65, y: 81}
+  expectedRepotFrequency: 730
+  expectedWaterFrequency: 8
+  expectedHumidity: 0.8

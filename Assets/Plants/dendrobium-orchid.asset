@@ -25,10 +25,10 @@ MonoBehaviour:
   potVolume: 0
   waterConsumptionPerDay: 0
   decay: 0.1
-  expectedPlantHeight: {x: 0, y: 0}
-  expectedLightIntensity: 0
-  bExpectedIndirectLight: 0
-  expectedTempuratureRange: {x: 0, y: 0}
-  expectedRepotFrequency: 0
-  expectedWaterFrequency: 0
-  expectedHumidity: 0
+  expectedPlantHeight: {x: 12, y: 36}
+  expectedLightIntensity: 0.75
+  bExpectedIndirectLight: 1
+  expectedTempuratureRange: {x: 65, y: 85}
+  expectedRepotFrequency: 730
+  expectedWaterFrequency: 10
+  expectedHumidity: 0.6
