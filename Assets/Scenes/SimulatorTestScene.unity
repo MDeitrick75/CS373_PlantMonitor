@@ -218,6 +218,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &226338274 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -7846158468526776887, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
+  m_PrefabInstance: {fileID: 920784294}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10a6368b7ed7fbc49964dab967423a1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlantInstance
 --- !u!1 &256483324
 GameObject:
   m_ObjectHideFlags: 0
@@ -989,6 +1000,83 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &920784294
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1550771204731243401, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1550771204731243401, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1550771204731243401, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1550771204731243401, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.936754
+      objectReference: {fileID: 0}
+    - target: {fileID: 1550771204731243401, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.19816558
+      objectReference: {fileID: 0}
+    - target: {fileID: 1550771204731243401, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1550771204731243401, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1550771204731243401, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1550771204731243401, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1550771204731243401, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1550771204731243401, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1550771204731243401, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1550771204731243401, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1550771204731243401, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5424749510302784808, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6490144809759233191, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
+      propertyPath: m_Name
+      value: PlantInstance
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
 --- !u!1 &995253908
 GameObject:
   m_ObjectHideFlags: 0
@@ -1118,6 +1206,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantSimulatorController
   currPlant: {fileID: 11400000, guid: 6581459f33d0e5c479f0285ead748fa1, type: 2}
+  plantVisual: {fileID: 226338274}
   DebugDisplay: {fileID: 700464408}
 --- !u!4 &1232734552
 Transform:
@@ -1630,3 +1719,4 @@ SceneRoots:
   - {fileID: 89115314}
   - {fileID: 796373983}
   - {fileID: 453816565}
+  - {fileID: 920784294}

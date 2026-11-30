@@ -1,6 +1,7 @@
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
-using TMPro;
+
 public class PlantSimulatorController : MonoBehaviour
 {
     public struct EnvironmentParameters
@@ -16,17 +17,22 @@ public class PlantSimulatorController : MonoBehaviour
     public EnvironmentParameters environment;
     public Plant currPlant;
 
+    [Header("Visuals")]
+    public PlantInstance plantVisual;
+
     int tick = 0;
 
     // TEMP TEMP TEMP
     PlantBehavior testPlant = new PlantBehavior();
+
+    public PlantBehavior CurrentPlant => testPlant;
 
     // UI
     public TMP_Text DebugDisplay;
 
     void Start()
     {
-
+        SyncVisuals(testPlant);
     }
 
     void Update()
@@ -36,12 +42,12 @@ public class PlantSimulatorController : MonoBehaviour
             Tick(ref testPlant);
         }
 
-        if (Input.GetKeyDown(KeyCode.W)) // Tick
+        if (Input.GetKeyDown(KeyCode.W)) // Water
         {
             Water(ref testPlant);
         }
 
-        if (Input.GetKeyDown(KeyCode.R))
+        if (Input.GetKeyDown(KeyCode.R)) // Repot
         {
             Repot(ref testPlant);
         }
@@ -59,13 +65,14 @@ public class PlantSimulatorController : MonoBehaviour
             {
                 if (i % environment.waterFrequency == 0) Water(ref testPlant);
             }
+
             if (environment.repotFrequency <= 0)
             {
                 if (Random.Range(0.0f, 1.0f) < 0.25f) Repot(ref testPlant);
             }
             else
             {
-                if (i % environment.repotFrequency == 0) Water(ref testPlant);
+                if (i % environment.repotFrequency == 0) Repot(ref testPlant);
             }
 
             Tick(ref testPlant);
@@ -89,11 +96,14 @@ public class PlantSimulatorController : MonoBehaviour
         environment.repotFrequency = -1;
         environment.waterFrequency = -1;
         environment.humidity = 0.5f;
+
+        SyncVisuals(testPlant);
     }
 
     public void LoadPlant(Plant plant)
     {
         currPlant = plant;
+        SyncVisuals(testPlant);
     }
 
     public void Water(ref PlantBehavior behavior)
@@ -102,6 +112,7 @@ public class PlantSimulatorController : MonoBehaviour
         string output = PrintPlantState(behavior, tick);
         //Debug.Log(output);
         DebugDisplay.text = output;
+        SyncVisuals(behavior);
     }
 
     public void Repot(ref PlantBehavior behavior)
@@ -111,6 +122,7 @@ public class PlantSimulatorController : MonoBehaviour
         string output = PrintPlantState(behavior, tick);
         //Debug.Log(output);
         DebugDisplay.text = output;
+        SyncVisuals(behavior);
     }
 
     // Update given plant behavior
@@ -170,21 +182,6 @@ public class PlantSimulatorController : MonoBehaviour
         plantVol += passthrough;
         storedVol -= passthrough;
 
-        // Overwatering
-        //float waterDiff = Mathf.Max(waterAdd - waterSubtract, 0.0f);
-        //float waterAddPercentage = plantVol / currPlant.waterConsumptionPerDay;
-        //if (behavior.state.currSoilDryness < 0.5f)
-        //{
-        //    // I believe this is inaccurate right now
-        //    behavior.state.currSurfaceHealth = Mathf.Max(behavior.state.currSurfaceHealth - currPlant.decay * (waterDiff / plantVol), 0.0f);
-        //}
-        //// Underwatering
-        //else if (waterAddPercentage < 1.0f)
-        //{
-        //    // I believe this is also inaccurate right now
-        //    behavior.state.currSurfaceHealth = Mathf.Max(behavior.state.currSurfaceHealth - currPlant.decay * waterAddPercentage, 0.0f);
-        //}
-
         behavior.state.currPlantWetness = plantVol / currPlant.plantWaterVolume;
         behavior.state.currStoredWater = storedVol / currPlant.plantWaterStorageVolume;
 
@@ -195,7 +192,6 @@ public class PlantSimulatorController : MonoBehaviour
         float humidityDiff = Mathf.Abs(currPlant.expectedHumidity - environment.humidity);
 
         // -- Surface health --
-        // Needs to factor in humidity, light, and whatnot
         behavior.state.currSurfaceHealth = Mathf.Clamp(behavior.state.currSurfaceHealth + (((behavior.state.currPlantWetness * behavior.state.currSoilNutrients * 2.0f) - 1.0f) * currPlant.decay) + (0.25f * -lightDiff * currPlant.decay) + (0.1f * -directDiff * currPlant.decay) + (0.4f * -tempuratureDiff * currPlant.decay) + (0.6f * -humidityDiff * currPlant.decay), 0.0f, 1.0f);
 
         // -- Plant height --
@@ -206,8 +202,21 @@ public class PlantSimulatorController : MonoBehaviour
         string output = PrintPlantState(behavior, tick);
         //Debug.Log(output);
         DebugDisplay.text = output;
+        SyncVisuals(behavior);
 
         return behavior.GetHealth(behavior.prevState);
+    }
+
+    private void SyncVisuals(PlantBehavior behavior)
+    {
+        if (plantVisual == null || behavior == null) return;
+
+        if (currPlant != null)
+        {
+            plantVisual.InitializePlant(currPlant);
+        }
+
+        plantVisual.ApplyState(behavior.state);
     }
 
     public string PrintPlantState(PlantBehavior behavior, int tick)

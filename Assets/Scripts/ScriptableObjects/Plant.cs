@@ -5,7 +5,8 @@ using UnityEngine;
 public class Plant : ScriptableObject
 {
     [Header("Visuals")]
-    public Sprite baseSprite;   // Pot and stem
+    public Sprite potSprite;    // Fixed pot
+    public Sprite branchSprite; // Growing stem/branch
     public Sprite soilSprite;   // White/grayscale soil for tinting
     public Sprite leafSprite;   // White/grayscale leaves for tinting
 
