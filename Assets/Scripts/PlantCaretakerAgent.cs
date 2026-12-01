@@ -11,11 +11,8 @@ public class PlantCaretakerAgent : Agent
     // number of days to run an episode
     public int duration;
 
-    // how often the plant should be repotted
-    public int repottingFrequency;
-
-    // to keep track of the number of ticks since the agent last repoted the plant
-    private int ticksSinceLastRepot;
+    private int numberOfWaters = 0;
+    private int numberOfRepots = 0;
 
     [Header("Visuals")]
     [SerializeField] private PlantInstance plantVisual;
@@ -46,8 +43,9 @@ public class PlantCaretakerAgent : Agent
 
         // Reset counters
         dayCount = 0;
-        ticksSinceLastRepot = 0;
-    }
+        numberOfWaters = 0;
+        numberOfRepots = 0;
+}
 
     private void NuturePlant(ActionSegment<int> act)
     {
@@ -60,6 +58,7 @@ public class PlantCaretakerAgent : Agent
                 break;
             case 1:
                 SimRef.Water(ref testPlant, plantVisual);
+                numberOfWaters++;
                 break;
             case 2:
                 float nutrients = testPlant.state.currSoilNutrients;
@@ -74,8 +73,7 @@ public class PlantCaretakerAgent : Agent
                 }
 
                 SimRef.Repot(ref testPlant, plantVisual);
-
-                ticksSinceLastRepot = 0;
+                numberOfRepots++;
 
                 break;
         }
@@ -128,13 +126,14 @@ public class PlantCaretakerAgent : Agent
 
         // Update counters
         dayCount += 1;
-        ticksSinceLastRepot += 1;
 
         if (testPlant.state.currSurfaceHealth <= 0.0f)
         {
             Debug.Log("we died");
             AddReward(-10f);
             plantVisual.Die();
+            SimRef.environment.waterFrequency = duration / numberOfWaters;
+            SimRef.environment.repotFrequency = duration / numberOfRepots;
             EndEpisode();
         }
         else if (dayCount >= duration)
@@ -142,6 +141,8 @@ public class PlantCaretakerAgent : Agent
             Debug.Log("we made it");
             AddReward(testPlant.state.currSurfaceHealth * 10f);
             plantVisual.Succeed();
+            SimRef.environment.waterFrequency = duration / numberOfWaters;
+            SimRef.environment.repotFrequency = duration / numberOfRepots;
             EndEpisode();
         }
     }
