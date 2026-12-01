@@ -132,8 +132,8 @@ public class PlantCaretakerAgent : Agent
             Debug.Log("we died");
             AddReward(-10f);
             plantVisual.Die();
-            SimRef.environment.waterFrequency = duration / numberOfWaters;
-            SimRef.environment.repotFrequency = duration / numberOfRepots;
+            if (numberOfWaters > 0) SimRef.environment.waterFrequency = duration / numberOfWaters;
+            if (numberOfRepots > 0) SimRef.environment.repotFrequency = duration / numberOfRepots;
             EndEpisode();
         }
         else if (dayCount >= duration)
@@ -141,8 +141,8 @@ public class PlantCaretakerAgent : Agent
             Debug.Log("we made it");
             AddReward(testPlant.state.currSurfaceHealth * 10f);
             plantVisual.Succeed();
-            SimRef.environment.waterFrequency = duration / numberOfWaters;
-            SimRef.environment.repotFrequency = duration / numberOfRepots;
+            if (numberOfWaters > 0) SimRef.environment.waterFrequency = duration / numberOfWaters;
+            if (numberOfRepots > 0) SimRef.environment.repotFrequency = duration / numberOfRepots;
             EndEpisode();
         }
     }
