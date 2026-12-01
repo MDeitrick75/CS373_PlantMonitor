@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class PlantInstance : MonoBehaviour
 {
@@ -17,6 +18,7 @@ public class PlantInstance : MonoBehaviour
     [SerializeField] private float minScale = 0.25f;
     [SerializeField] private float maxScale = 1.5f;
     [SerializeField] private Color unhealthyLeafColor = new Color(0.45f, 0.32f, 0.16f);
+    [SerializeField] private TMP_Text statusText;
 
     private float currentPlantWater;
     private float currentSoilWater;
@@ -56,6 +58,9 @@ public class PlantInstance : MonoBehaviour
         if (leafRenderer != null && data.leafSprite != null)
             leafRenderer.sprite = data.leafSprite;
 
+        statusText.color = Color.white;
+        statusText.text = "[ ]";
+
         UpdateVisuals();
     }
 
@@ -80,6 +85,18 @@ public class PlantInstance : MonoBehaviour
         currentPlantWater = plantWater;
         currentSoilWater = soilWater;
         UpdateVisuals();
+    }
+
+    public void Succeed()
+    {
+        statusText.color = Color.green;
+        statusText.text = "[W]";
+    }
+
+    public void Die()
+    {
+        statusText.color = Color.red;
+        statusText.text = "[X]";
     }
 
     private void UpdateVisuals()

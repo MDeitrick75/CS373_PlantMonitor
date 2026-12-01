@@ -134,12 +134,14 @@ public class PlantCaretakerAgent : Agent
         {
             Debug.Log("we died");
             AddReward(-10f);
+            plantVisual.Die();
             EndEpisode();
         }
         else if (dayCount >= duration)
         {
             Debug.Log("we made it");
             AddReward(testPlant.state.currSurfaceHealth * 10f);
+            plantVisual.Succeed();
             EndEpisode();
         }
     }
