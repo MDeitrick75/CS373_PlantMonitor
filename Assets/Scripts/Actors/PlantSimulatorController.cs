@@ -32,50 +32,50 @@ public class PlantSimulatorController : MonoBehaviour
 
     void Start()
     {
-        SyncVisuals(testPlant);
+        SyncVisuals(testPlant, plantVisual);
     }
 
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Space)) // Tick
         {
-            Tick(ref testPlant);
+            Tick(ref testPlant, plantVisual);
         }
 
         if (Input.GetKeyDown(KeyCode.W)) // Water
         {
-            Water(ref testPlant);
+            Water(ref testPlant, plantVisual);
         }
 
         if (Input.GetKeyDown(KeyCode.R)) // Repot
         {
-            Repot(ref testPlant);
+            Repot(ref testPlant, plantVisual);
         }
     }
-
+    
     public void RunSimulation(int duration)
     {
         for (int i = 0; i < duration; i++)
         {
             if (environment.waterFrequency <= 0)
             {
-                if (Random.Range(0.0f, 1.0f) < 0.75f) Water(ref testPlant);
+                if (Random.Range(0.0f, 1.0f) < 0.75f) Water(ref testPlant, plantVisual);
             }
             else
             {
-                if (i % environment.waterFrequency == 0) Water(ref testPlant);
+                if (i % environment.waterFrequency == 0) Water(ref testPlant, plantVisual);
             }
 
             if (environment.repotFrequency <= 0)
             {
-                if (Random.Range(0.0f, 1.0f) < 0.25f) Repot(ref testPlant);
+                if (Random.Range(0.0f, 1.0f) < 0.25f) Repot(ref testPlant, plantVisual);
             }
             else
             {
-                if (i % environment.repotFrequency == 0) Repot(ref testPlant);
+                if (i % environment.repotFrequency == 0) Repot(ref testPlant, plantVisual);
             }
 
-            Tick(ref testPlant);
+            Tick(ref testPlant, plantVisual);
 
             if (testPlant.state.currSurfaceHealth <= 0.0f)
             {
@@ -86,7 +86,12 @@ public class PlantSimulatorController : MonoBehaviour
 
     public void ResetSimulator()
     {
-        testPlant = new PlantBehavior();
+        ResetSimulator(ref testPlant, plantVisual);
+    }
+
+    public void ResetSimulator(ref PlantBehavior behavior, PlantInstance targetVisual = null)
+    {
+        behavior = new PlantBehavior();
         tick = 0;
 
         // Set environment
@@ -97,37 +102,35 @@ public class PlantSimulatorController : MonoBehaviour
         environment.waterFrequency = -1;
         environment.humidity = 0.5f;
 
-        SyncVisuals(testPlant);
+        SyncVisuals(behavior, targetVisual ?? plantVisual);
     }
 
     public void LoadPlant(Plant plant)
     {
         currPlant = plant;
-        SyncVisuals(testPlant);
+        SyncVisuals(testPlant, plantVisual);
     }
 
-    public void Water(ref PlantBehavior behavior)
+    public void Water(ref PlantBehavior behavior, PlantInstance targetVisual = null)
     {
         behavior.state.currSoilDryness = 0.0f;
         string output = PrintPlantState(behavior, tick);
-        //Debug.Log(output);
-        DebugDisplay.text = output;
-        SyncVisuals(behavior);
+        if (DebugDisplay != null) DebugDisplay.text = output;
+        SyncVisuals(behavior, targetVisual ?? plantVisual);
     }
 
-    public void Repot(ref PlantBehavior behavior)
+    public void Repot(ref PlantBehavior behavior, PlantInstance targetVisual = null)
     {
         behavior.state.currSoilNutrients = 1.0f;
         behavior.state.currSurfaceHealth *= 0.8f; // 20% health lost on repot
         string output = PrintPlantState(behavior, tick);
-        //Debug.Log(output);
-        DebugDisplay.text = output;
-        SyncVisuals(behavior);
+        if (DebugDisplay != null) DebugDisplay.text = output;
+        SyncVisuals(behavior, targetVisual ?? plantVisual);
     }
 
     // Update given plant behavior
     // Time step is 1 day
-    public float Tick(ref PlantBehavior behavior)
+    public float Tick(ref PlantBehavior behavior, PlantInstance targetVisual = null)
     {
         behavior.prevState = behavior.state;
 
@@ -200,23 +203,22 @@ public class PlantSimulatorController : MonoBehaviour
         tick++;
 
         string output = PrintPlantState(behavior, tick);
-        //Debug.Log(output);
-        DebugDisplay.text = output;
-        SyncVisuals(behavior);
+        if (DebugDisplay != null) DebugDisplay.text = output;
+        SyncVisuals(behavior, targetVisual ?? plantVisual);
 
         return behavior.GetHealth(behavior.prevState);
     }
 
-    private void SyncVisuals(PlantBehavior behavior)
+    private void SyncVisuals(PlantBehavior behavior, PlantInstance targetVisual)
     {
-        if (plantVisual == null || behavior == null) return;
+        if (targetVisual == null || behavior == null) return;
 
         if (currPlant != null)
         {
-            plantVisual.InitializePlant(currPlant);
+            targetVisual.InitializePlant(currPlant);
         }
 
-        plantVisual.ApplyState(behavior.state);
+        targetVisual.ApplyState(behavior.state);
     }
 
     public string PrintPlantState(PlantBehavior behavior, int tick)

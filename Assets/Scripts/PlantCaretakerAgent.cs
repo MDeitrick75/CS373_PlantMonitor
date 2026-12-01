@@ -16,10 +16,22 @@ public class PlantCaretakerAgent : Agent
     // to keep track of the number of ticks since the agent last repoted the plant
     private int ticksSinceLastRepot;
 
+    [Header("Visuals")]
+    [SerializeField] private PlantInstance plantVisual;
 
     public GameObject PlantSimulator;
     private PlantSimulatorController SimRef;
     PlantBehavior testPlant = new PlantBehavior();
+
+    protected override void Awake()
+    {
+        base.Awake();
+
+        if (plantVisual == null)
+        {
+            plantVisual = GetComponentInChildren<PlantInstance>();
+        }
+    }
 
     public override void Initialize()
     {
@@ -28,16 +40,13 @@ public class PlantCaretakerAgent : Agent
 
     public override void OnEpisodeBegin()
     {
-        SimRef.ResetSimulator();
-
         testPlant = new PlantBehavior();
+        SimRef.ResetSimulator(ref testPlant, plantVisual);
 
         // Reset counters
         dayCount = 0;
         ticksSinceLastRepot = 0;
     }
-
-
 
     private void NuturePlant(ActionSegment<int> act)
     {
@@ -49,7 +58,7 @@ public class PlantCaretakerAgent : Agent
                 // Do nothing
                 break;
             case 1:
-                SimRef.Water(ref testPlant);
+                SimRef.Water(ref testPlant, plantVisual);
                 break;
             case 2:
                 float nutrients = testPlant.state.currSoilNutrients;
@@ -63,7 +72,7 @@ public class PlantCaretakerAgent : Agent
                     AddReward(0.5f);
                 }
 
-                SimRef.Repot(ref testPlant);
+                SimRef.Repot(ref testPlant, plantVisual);
 
                 ticksSinceLastRepot = 0;
 
@@ -79,7 +88,7 @@ public class PlantCaretakerAgent : Agent
         NuturePlant(actions.DiscreteActions);
 
         // move on to the next day
-        float healthDiff = SimRef.Tick(ref testPlant);
+        float healthDiff = SimRef.Tick(ref testPlant, plantVisual);
 
         AddReward(healthDiff * 10f);
 
