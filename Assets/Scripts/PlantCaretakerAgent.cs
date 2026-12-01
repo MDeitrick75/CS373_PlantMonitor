@@ -158,7 +158,6 @@ public class PlantCaretakerAgent : Agent
 
             if (testPlant.state.currSurfaceHealth <= 0.0f)
             {
-                Debug.Log("we died");
                 AddReward(-10f);
                 plantVisual.Die();
                 if (numberOfWaters > 0) SimRef.environment.waterFrequency = duration / numberOfWaters;
@@ -170,7 +169,6 @@ public class PlantCaretakerAgent : Agent
             }
             else if (dayCount >= duration)
             {
-                Debug.Log("we made it");
                 AddReward(testPlant.state.currSurfaceHealth * 10f);
                 plantVisual.Succeed();
                 if (numberOfWaters > 0) SimRef.environment.waterFrequency = duration / numberOfWaters;
@@ -179,11 +177,6 @@ public class PlantCaretakerAgent : Agent
                 succeed = true;
                 OverlordRef.AgentIsDone();
                 savedH = testPlant.state.currPlantHeight;
-            }
-
-            if (isWaiting == true)
-            {
-                Debug.Log("im waiting");
             }
         }
 
