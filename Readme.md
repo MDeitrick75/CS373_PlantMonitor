@@ -1,12 +1,13 @@
-# Plant Monitor Simulator
+# Learning Plant Care Bot
 
-> One-sentence description of the project
+A reinforcement learning agent that learns how to care for different types of plants in a simulated Unity environment by making decisions about watering, sunlight exposure, nutrient management, and other plant-care actions.
 
-**Course:** CS 373/573 Machine Learning II  
+**Course:** CS 373/573 Machine Learning II
+
 **Team Members:**
-- markus.deitrick@digipen.edu
-- javier.carballoflor@digipen.edu
-- andres.trujillo@digipen.edu
+- Andres Trujillo
+- Javier Carballo Flor
+- Markus Deitrick
 
 ---
 
@@ -14,42 +15,23 @@
 
 ## Problem Definition
 
-Describe the problem your project aims to solve.
+Many people own plants but struggle to determine whether they are providing proper care. Different plant species have different requirements for watering, sunlight, nutrients, and growth conditions, making plant care difficult for beginners.
 
-**Example:**
-> This project trains an AI agent in Unity to navigate a procedurally generated maze and reach a goal while avoiding obstacles.
+This project aims to train a reinforcement learning agent that learns how to care for various plant species and maintain their health over time. By interacting with a simulated environment, the agent will discover optimal care strategies through trial and error.
 
 ## Motivation
 
-Why is this problem interesting or important?
-
-- Reason 1
-- Reason 2
-- Reason 3
+- Plant care information can be difficult for beginners to interpret.
+- Different plant species require different care routines.
+- Reinforcement learning is well-suited for decision-making problems with long-term consequences.
+- The project provides an interesting simulated environment where agents must balance multiple environmental factors simultaneously.
 
 ## Objectives
 
-- Objective 1
-- Objective 2
-- Objective 3
-
----
-
-# Project Demo
-
-## Video
-
-Demo Video: [Link Here]()
-
-## Screenshots
-
-### Training Environment
-
-![Training Environment](images/training_environment.png)
-
-### Agent in Action
-
-![Agent Gameplay](images/agent_action.png)
+- Simulate realistic plant growth and health conditions.
+- Train an RL agent to maintain plant health over time.
+- Compare agent-generated care schedules against real-world plant care recommendations.
+- Evaluate how well the agent adapts to plants with unusual care requirements.
 
 ---
 
@@ -57,7 +39,7 @@ Demo Video: [Link Here]()
 
 ## ML Topic
 
-- [ ] Reinforcement Learning
+- [x] Reinforcement Learning
 - [ ] Multi-Armed Bandits
 - [ ] Recommender Systems
 
@@ -65,87 +47,123 @@ Demo Video: [Link Here]()
 
 ### Primary Method
 
-Describe the main algorithm.
+Currently planned:
 
-**Example:**
-- PPO (Proximal Policy Optimization)
+- Value-Based Reinforcement Learning
+
+The agent will interact with a simulated plant environment and learn through trial and error by maximizing rewards based on plant health and survival.
 
 ### Baseline Method
 
-Describe what the project is compared against.
+Potential baselines include:
 
-**Examples:**
-- Random Agent
-- Heuristic Agent
-- Rule-Based Agent
+- Fixed care schedule
+- Random action selection
+- Basic rule-based plant care system
 
-## Why These Methods?
+## Why Reinforcement Learning?
 
-Explain why you selected these approaches.
+Plant care is a sequential decision-making problem. Actions such as watering or changing sunlight exposure affect plant health over long periods of time. Reinforcement learning allows the agent to learn these long-term relationships by maximizing cumulative rewards.
+
+---
+
+# Dataset and Environment
+
+## Dataset
+
+**Plant Care Dataset & Botanical Knowledge Graph (Open Source)**
+
+Source:
+https://www.plantsolve.com/dataset/
+
+License:
+CC BY 4.0 (Creative Commons Attribution 4.0 International License)
+
+## Dataset Usage
+
+The dataset will be stored in a database and queried by the simulation to initialize plant-specific properties such as:
+
+- Water requirements
+- Sunlight requirements
+- Growth rates
+- Nutrient requirements
+
+These properties allow the environment to generate realistic plant behavior for various species.
 
 ---
 
 # Unity Environment
 
-## Software Versions
-
-```text
-Unity Version:
-ML-Agents Version:
-Python Version:
-PyTorch Version:
-```
-
 ## Environment Description
 
-Describe the environment in Unity.
+The Unity simulation represents a virtual plant-care environment where the reinforcement learning agent makes decisions that affect plant health.
 
 ### State Space
 
-What observations does the agent receive?
+Current planned observations include:
 
-- Observation 1
-- Observation 2
-- Observation 3
+- Soil moisture level
+- Sunlight exposure
+- Growth stage
+- Nutrient levels
+- Overall plant health score
 
 ### Action Space
 
-What actions can the agent take?
+Current planned actions include:
 
-- Action 1
-- Action 2
-- Action 3
+- Water plant
+- Repot plant
+- Adjust sunlight conditions
+- Modify environmental settings
+- Add nutrients
 
 ### Reward Function
 
+Planned reward structure:
+
 | Event | Reward |
 |---------|---------|
-| Goal Reached | +1.0 |
-| Collision | -1.0 |
-| Time Step | -0.001 |
+| Improve plant health | Positive |
+| Maintain healthy plant | Positive |
+| Plant survival over time | Positive |
+| Plant stress | Negative |
+| Plant death | Large Negative |
 
-Explain any reward shaping choices.
+Exact reward values are still being researched and tuned.
 
 ---
 
-# Dataset (If Applicable)
+# Project Architecture
 
-## Data Source
+## Components
 
-Describe where the data came from.
+### Plant Simulation
 
-**Source:**
-- Dataset Name
-- URL
+Responsible for:
 
-## Preprocessing
+- Modeling plant health
+- Growth progression
+- Environmental effects
+- Species-specific parameters
 
-Describe:
+### Reinforcement Learning Agent
 
-- Data cleaning
-- Feature engineering
-- Normalization
-- Train/test split
+Responsible for:
+
+- Observing environment state
+- Selecting care actions
+- Learning optimal strategies
+- Maximizing long-term plant health
+
+### Unity Visualization
+
+Responsible for:
+
+- Visualizing plant growth
+- Displaying environmental changes
+- Showing agent behavior
+- Demonstrating simulation results
 
 ---
 
@@ -154,75 +172,22 @@ Describe:
 ```text
 ProjectRoot/
 │
-├── Assets/
-│   ├── Scripts/
+├── UnityProject/
+│   ├── Assets/
 │   ├── Scenes/
-│   ├── Prefabs/
-│   └── MLAgents/
+│   ├── Scripts/
+│   └── Prefabs/
 │
-├── Training/
-│   ├── configs/
-│   ├── results/
-│   └── models/
+├── PythonBackend/
+│   ├── agent/
+│   ├── environment/
+│   ├── dataset/
+│   └── training/
 │
-├── Documentation/
-│
-├── requirements.txt
+├── Results/
 │
 └── README.md
 ```
-
----
-
-# Installation
-
-## Prerequisites
-
-- Unity
-- Python
-- ML-Agents
-- PyTorch
-
-## Clone Repository
-
-```bash
-git clone <repository-url>
-cd <repository-name>
-```
-
-## Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-## Open Project
-
-1. Launch Unity Hub.
-2. Open the project folder.
-3. Load the main scene.
-
----
-
-# Training
-
-## Training Command
-
-```bash
-mlagents-learn config/trainer.yaml --run-id=experiment_1
-```
-
-## Hyperparameters
-
-| Parameter | Value |
-|------------|---------|
-| Learning Rate | |
-| Batch Size | |
-| Gamma | |
-| Max Steps | |
-| Buffer Size | |
-
-Provide a short explanation of any important tuning decisions.
 
 ---
 
@@ -230,106 +195,75 @@ Provide a short explanation of any important tuning decisions.
 
 ## Metrics
 
-List the metrics used.
+The model will be evaluated using:
 
-- Average Reward
-- Success Rate
-- Completion Time
-- Episode Length
-- Custom Metric
+- Plant survival time
+- Overall plant health score
+- Recovery from adverse conditions
+- Accuracy compared to known plant care recommendations
 
-## Baseline Comparison
+## Stress Testing
 
-| Method | Success Rate | Average Reward | Notes |
-|----------|-------------|---------------|--------|
-| Baseline | | | |
-| ML Model | | | |
+The trained agent will be evaluated on plants with uncommon or nonstandard care requirements.
 
----
+Performance will be measured by:
 
-# Results
+- How long the plant survives
+- Health after a fixed period (e.g., 30 days)
+- Ability to adapt to unfamiliar plant conditions
 
-## Training Performance
+## Comparison to Real-World Care
 
-Insert plots and graphs.
+The agent's learned decisions will be compared against documented care recommendations for real plant species, including:
 
-### Reward vs. Episode
-
-![Reward Curve](results/reward_curve.png)
-
-### Success Rate vs. Episode
-
-![Success Rate](results/success_rate.png)
-
-## Findings
-
-Summarize key observations:
-
-1. Observation 1
-2. Observation 2
-3. Observation 3
+- Watering frequency
+- Sunlight exposure
+- Repotting schedules
+- Nutrient management
 
 ---
 
-# Discussion
+# Current Progress
 
-## What Worked Well?
+## Completed
 
-- Item 1
-- Item 2
+- Defined project scope
+- Selected dataset
+- Designed initial RL environment concept
+- Defined preliminary state and action spaces
 
-## Challenges Encountered
+## In Progress
 
-- Challenge 1
-- Challenge 2
-
-## Limitations
-
-- Limitation 1
-- Limitation 2
-- Limitation 3
-
----
-
-# Future Work
-
-Possible improvements:
-
-- Improvement 1
-- Improvement 2
-- Improvement 3
+- Researching realistic plant health metrics
+- Designing reward function
+- Planning Unity environment implementation
 
 ---
 
 # Team Contributions
 
-| Team Member | Contributions |
-|------------|--------------|
-| Name | Tasks Completed |
-| Name | Tasks Completed |
-| Name | Tasks Completed |
-| Name | Tasks Completed |
+| Member | Responsibilities |
+|----------|-----------------|
+| Andres Trujillo | Plant research, simulation design |
+| Markus Deitrick | Plant research, simulation design |
+| Javier Carballo Flor | Python backend and RL implementation research |
+| All Members | Unity visualization and integration |
+
+---
+
+# Future Work
+
+Potential extensions include:
+
+- More plant species
+- Seasonal environmental effects
 
 ---
 
 # References
 
-## Documentation
+## Dataset
 
-- Unity Documentation
-- ML-Agents Documentation
+Plant Care Dataset & Botanical Knowledge Graph (Open Source)
 
-## Datasets
-
-- Dataset 1
-- Dataset 2
-
----
-
-# License
-
-Specify license information.
-
-```text
-MIT License
-```
+https://www.plantsolve.com/dataset/
