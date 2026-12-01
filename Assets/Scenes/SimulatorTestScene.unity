@@ -172,6 +172,7 @@ MonoBehaviour:
   duration: 30
   plantVisual: {fileID: 662198905}
   PlantSimulator: {fileID: 1232734550}
+  Overlord: {fileID: 2104452986}
 --- !u!114 &89115313
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -272,6 +273,7 @@ MonoBehaviour:
   duration: 30
   plantVisual: {fileID: 1117054270}
   PlantSimulator: {fileID: 1232734550}
+  Overlord: {fileID: 2104452986}
 --- !u!114 &256483327
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -461,6 +463,7 @@ MonoBehaviour:
   duration: 30
   plantVisual: {fileID: 340206952}
   PlantSimulator: {fileID: 1232734550}
+  Overlord: {fileID: 2104452986}
 --- !u!114 &453816564
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -739,6 +742,7 @@ MonoBehaviour:
   duration: 30
   plantVisual: {fileID: 800941651}
   PlantSimulator: {fileID: 1232734550}
+  Overlord: {fileID: 2104452986}
 --- !u!114 &668706290
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -978,6 +982,7 @@ MonoBehaviour:
   duration: 30
   plantVisual: {fileID: 1499937101}
   PlantSimulator: {fileID: 1232734550}
+  Overlord: {fileID: 2104452986}
 --- !u!114 &796373982
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1304,6 +1309,7 @@ MonoBehaviour:
   duration: 30
   plantVisual: {fileID: 1332779946}
   PlantSimulator: {fileID: 1232734550}
+  Overlord: {fileID: 2104452986}
 --- !u!114 &891298302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1404,6 +1410,7 @@ MonoBehaviour:
   duration: 30
   plantVisual: {fileID: 656081091}
   PlantSimulator: {fileID: 1232734550}
+  Overlord: {fileID: 2104452986}
 --- !u!114 &995253911
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1820,6 +1827,7 @@ MonoBehaviour:
   duration: 30
   plantVisual: {fileID: 1647437462}
   PlantSimulator: {fileID: 1232734550}
+  Overlord: {fileID: 2104452986}
 --- !u!114 &1263897435
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2098,6 +2106,7 @@ MonoBehaviour:
   duration: 30
   plantVisual: {fileID: 1257460296}
   PlantSimulator: {fileID: 1232734550}
+  Overlord: {fileID: 2104452986}
 --- !u!114 &1547305219
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2287,6 +2296,7 @@ MonoBehaviour:
   duration: 30
   plantVisual: {fileID: 2092032588}
   PlantSimulator: {fileID: 1232734550}
+  Overlord: {fileID: 2104452986}
 --- !u!114 &1699307320
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2604,6 +2614,61 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1550771204731243401, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
   m_PrefabInstance: {fileID: 2092032587}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2104452986
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2104452988}
+  - component: {fileID: 2104452987}
+  m_Layer: 0
+  m_Name: Agent Overlord
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2104452987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2104452986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b79efece57eeea44e813646165bc51ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AgentOverlord
+  agents:
+  - {fileID: 1699307319}
+  - {fileID: 256483326}
+  - {fileID: 995253910}
+  - {fileID: 1547305218}
+  - {fileID: 668706289}
+  - {fileID: 891298301}
+  - {fileID: 1263897434}
+  - {fileID: 89115312}
+  - {fileID: 796373981}
+  - {fileID: 453816563}
+--- !u!4 &2104452988
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2104452986}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.25735, y: 0.13228, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -2623,3 +2688,4 @@ SceneRoots:
   - {fileID: 796373983}
   - {fileID: 453816565}
   - {fileID: 1128856830}
+  - {fileID: 2104452988}

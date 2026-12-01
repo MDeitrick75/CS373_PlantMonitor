@@ -9,7 +9,7 @@ using UnityEngine;
 public class PlantCaretakerAgent : Agent
 {
     // number of days to run an episode
-    public int duration;
+    [SerializeField] private int duration;
 
     private int numberOfWaters = 0;
     private int numberOfRepots = 0;
@@ -17,8 +17,12 @@ public class PlantCaretakerAgent : Agent
     [Header("Visuals")]
     [SerializeField] private PlantInstance plantVisual;
 
-    public GameObject PlantSimulator;
+    [SerializeField] GameObject PlantSimulator;
     private PlantSimulatorController SimRef;
+
+    [SerializeField] GameObject Overlord;
+    private AgentOverlord OverlordRef;
+
     PlantBehavior testPlant = new PlantBehavior();
 
     protected override void Awake()
@@ -34,8 +38,21 @@ public class PlantCaretakerAgent : Agent
     public override void Initialize()
     {
         SimRef = PlantSimulator.GetComponent<PlantSimulatorController>();
+
+        OverlordRef = Overlord.GetComponent<AgentOverlord>();
     }
 
+
+    public void ResetEpisode()
+    {
+        isWaiting = false;
+
+        succeed = false;
+
+        failed = false;
+
+        EndEpisode();
+    }
     public override void OnEpisodeBegin()
     {
         testPlant = new PlantBehavior();
@@ -108,42 +125,68 @@ public class PlantCaretakerAgent : Agent
 
     private int dayCount = 0;
 
+    private bool isWaiting = false;
+
+    private bool succeed = false;
+    private bool failed = false;
+
     public override void OnActionReceived(ActionBuffers actions)
     {
-        // adjust the environment
-        AdjustEnvironment(actions.ContinuousActions);
-
-        // try and care for the plant
-        NuturePlant(actions.DiscreteActions);
-
-        // move on to the next day
-        float healthDiff = SimRef.Tick(ref testPlant, plantVisual);
-
-        AddReward(healthDiff * 10f);
-
-        // small reward for maintaining surface health, test with and without it
-        AddReward(testPlant.state.currSurfaceHealth * 0.01f);
-
-        // Update counters
-        dayCount += 1;
-
-        if (testPlant.state.currSurfaceHealth <= 0.0f)
+        if (isWaiting == false)
         {
-            Debug.Log("we died");
-            AddReward(-10f);
-            plantVisual.Die();
-            if (numberOfWaters > 0) SimRef.environment.waterFrequency = duration / numberOfWaters;
-            if (numberOfRepots > 0) SimRef.environment.repotFrequency = duration / numberOfRepots;
-            EndEpisode();
+            // adjust the environment
+            AdjustEnvironment(actions.ContinuousActions);
+
+            // try and care for the plant
+            NuturePlant(actions.DiscreteActions);
+
+            // move on to the next day
+            float healthDiff = SimRef.Tick(ref testPlant, plantVisual);
+
+            AddReward(healthDiff * 10f);
+
+            // small reward for maintaining surface health, test with and without it
+            AddReward(testPlant.state.currSurfaceHealth * 0.01f);
+
+            // Update counters
+            dayCount += 1;
+
+            if (testPlant.state.currSurfaceHealth <= 0.0f)
+            {
+                Debug.Log("we died");
+                AddReward(-10f);
+                plantVisual.Die();
+                if (numberOfWaters > 0) SimRef.environment.waterFrequency = duration / numberOfWaters;
+                if (numberOfRepots > 0) SimRef.environment.repotFrequency = duration / numberOfRepots;
+                isWaiting = true;
+                failed = true;
+                OverlordRef.AgentIsDone();
+            }
+            else if (dayCount >= duration)
+            {
+                Debug.Log("we made it");
+                AddReward(testPlant.state.currSurfaceHealth * 10f);
+                plantVisual.Succeed();
+                if (numberOfWaters > 0) SimRef.environment.waterFrequency = duration / numberOfWaters;
+                if (numberOfRepots > 0) SimRef.environment.repotFrequency = duration / numberOfRepots;
+                isWaiting = true;
+                succeed = true;
+                OverlordRef.AgentIsDone();
+            }
+
+            if (isWaiting == true)
+            {
+                Debug.Log("im waiting");
+            }
         }
-        else if (dayCount >= duration)
+
+        if (succeed == true)
         {
-            Debug.Log("we made it");
-            AddReward(testPlant.state.currSurfaceHealth * 10f);
             plantVisual.Succeed();
-            if (numberOfWaters > 0) SimRef.environment.waterFrequency = duration / numberOfWaters;
-            if (numberOfRepots > 0) SimRef.environment.repotFrequency = duration / numberOfRepots;
-            EndEpisode();
+        }
+        else if (failed == true)
+        {
+            plantVisual.Die();
         }
     }
 
