@@ -1,4 +1,8 @@
+using NUnit.Framework;
 using UnityEngine;
+using System.Collections.Generic;
+using System.Linq;
+using System;
 
 public class AgentOverlord : MonoBehaviour
 {
@@ -7,6 +11,9 @@ public class AgentOverlord : MonoBehaviour
     private int AgentCount = 0;
     private int AgentsDone = 0;
 
+    private int iteration = 0;
+
+    List<float> heights = new List<float>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -23,10 +30,26 @@ public class AgentOverlord : MonoBehaviour
 
             AgentsDone = 0;
 
+            float tallestHeight = 0.0f;
             foreach(var agent in agents)
             {
-                agent.ResetEpisode();
+                float h = agent.ResetEpisode();
+                if (h > tallestHeight) tallestHeight = h;
             }
+
+            iteration++;
+            heights.Add(tallestHeight);
+        }
+
+        if (Input.GetKeyDown(KeyCode.H))
+        {
+            String data = "";
+            for (int i = 0; i < heights.Count; ++i)
+            {
+                data += heights[i] + ", ";
+            }
+
+            Debug.Log(data);
         }
     }
 

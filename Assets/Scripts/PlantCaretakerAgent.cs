@@ -25,6 +25,8 @@ public class PlantCaretakerAgent : Agent
 
     PlantBehavior testPlant = new PlantBehavior();
 
+    float savedH = 0.0f;
+
     protected override void Awake()
     {
         base.Awake();
@@ -43,7 +45,7 @@ public class PlantCaretakerAgent : Agent
     }
 
 
-    public void ResetEpisode()
+    public float ResetEpisode()
     {
         isWaiting = false;
 
@@ -52,6 +54,8 @@ public class PlantCaretakerAgent : Agent
         failed = false;
 
         EndEpisode();
+
+        return savedH;
     }
     public override void OnEpisodeBegin()
     {
@@ -162,6 +166,7 @@ public class PlantCaretakerAgent : Agent
                 isWaiting = true;
                 failed = true;
                 OverlordRef.AgentIsDone();
+                savedH = testPlant.state.currPlantHeight;
             }
             else if (dayCount >= duration)
             {
@@ -173,6 +178,7 @@ public class PlantCaretakerAgent : Agent
                 isWaiting = true;
                 succeed = true;
                 OverlordRef.AgentIsDone();
+                savedH = testPlant.state.currPlantHeight;
             }
 
             if (isWaiting == true)
