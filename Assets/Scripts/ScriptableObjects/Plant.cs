@@ -1,4 +1,4 @@
-using UnityEditor.AdaptivePerformance.Editor;
+//using UnityEditor.AdaptivePerformance.Editor;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "Plant", menuName = "ScriptableObjects/Plant")]
