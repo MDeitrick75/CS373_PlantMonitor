@@ -1205,7 +1205,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fe4ce5baeee20245bbba070964bebdc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantSimulatorController
-  currPlant: {fileID: 11400000, guid: 6581459f33d0e5c479f0285ead748fa1, type: 2}
+  currPlant: {fileID: 11400000, guid: 74371385ae08fd94e806a2d8faacffb2, type: 2}
   plantVisual: {fileID: 226338274}
   DebugDisplay: {fileID: 700464408}
 --- !u!4 &1232734552
