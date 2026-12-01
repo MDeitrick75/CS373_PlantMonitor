@@ -21,13 +21,17 @@ public class AgentOverlord : MonoBehaviour
         AgentCount = agents.Length;
     }
 
+
+    [SerializeField] private float timer = 1.0f;
     // Update is called once per frame
     void Update()
     {
-        if (AgentsDone == AgentCount && Input.GetKey(KeyCode.P))
+        timer = timer - Time.deltaTime;
+
+        if (AgentsDone == AgentCount && timer <= 0.0f) //if (AgentsDone == AgentCount && Input.GetKey(KeyCode.P))
         {
             // reset everyones episods
-
+            timer = 1.0f;
             AgentsDone = 0;
 
             float tallestHeight = 0.0f;
