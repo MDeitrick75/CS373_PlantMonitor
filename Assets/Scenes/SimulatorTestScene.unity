@@ -171,6 +171,7 @@ MonoBehaviour:
   MaxStep: 100
   duration: 30
   repottingFrequency: 15
+  plantVisual: {fileID: 0}
   PlantSimulator: {fileID: 1232734550}
 --- !u!114 &89115313
 MonoBehaviour:
@@ -185,12 +186,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 6
+    VectorObservationSize: 10
     NumStackedVectorObservations: 1
     m_ActionSpec:
-      m_NumContinuousActions: 0
-      BranchSizes: 03000000
-    VectorActionSize: 03000000
+      m_NumContinuousActions: 3
+      BranchSizes: 0300000002000000
+    VectorActionSize: 
     VectorActionDescriptions: []
     VectorActionSpaceType: 0
     hasUpgradedBrainParametersWithActionSpec: 1
@@ -218,17 +219,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &226338274 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -7846158468526776887, guid: cbd39a0ab1ef6fc4989f3a8460756953, type: 3}
-  m_PrefabInstance: {fileID: 920784294}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 10a6368b7ed7fbc49964dab967423a1e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantInstance
 --- !u!1 &256483324
 GameObject:
   m_ObjectHideFlags: 0
@@ -281,6 +271,7 @@ MonoBehaviour:
   MaxStep: 100
   duration: 30
   repottingFrequency: 15
+  plantVisual: {fileID: 0}
   PlantSimulator: {fileID: 1232734550}
 --- !u!114 &256483327
 MonoBehaviour:
@@ -295,12 +286,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 6
+    VectorObservationSize: 10
     NumStackedVectorObservations: 1
     m_ActionSpec:
-      m_NumContinuousActions: 0
-      BranchSizes: 03000000
-    VectorActionSize: 03000000
+      m_NumContinuousActions: 3
+      BranchSizes: 0300000002000000
+    VectorActionSize: 
     VectorActionDescriptions: []
     VectorActionSpaceType: 0
     hasUpgradedBrainParametersWithActionSpec: 1
@@ -380,6 +371,7 @@ MonoBehaviour:
   MaxStep: 100
   duration: 30
   repottingFrequency: 15
+  plantVisual: {fileID: 0}
   PlantSimulator: {fileID: 1232734550}
 --- !u!114 &453816564
 MonoBehaviour:
@@ -394,12 +386,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 6
+    VectorObservationSize: 10
     NumStackedVectorObservations: 1
     m_ActionSpec:
-      m_NumContinuousActions: 0
-      BranchSizes: 03000000
-    VectorActionSize: 03000000
+      m_NumContinuousActions: 3
+      BranchSizes: 0300000002000000
+    VectorActionSize: 
     VectorActionDescriptions: []
     VectorActionSpaceType: 0
     hasUpgradedBrainParametersWithActionSpec: 1
@@ -479,6 +471,7 @@ MonoBehaviour:
   MaxStep: 100
   duration: 30
   repottingFrequency: 15
+  plantVisual: {fileID: 0}
   PlantSimulator: {fileID: 1232734550}
 --- !u!114 &668706290
 MonoBehaviour:
@@ -493,12 +486,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 6
+    VectorObservationSize: 10
     NumStackedVectorObservations: 1
     m_ActionSpec:
-      m_NumContinuousActions: 0
-      BranchSizes: 03000000
-    VectorActionSize: 03000000
+      m_NumContinuousActions: 3
+      BranchSizes: 0300000002000000
+    VectorActionSize: 
     VectorActionDescriptions: []
     VectorActionSpaceType: 0
     hasUpgradedBrainParametersWithActionSpec: 1
@@ -717,6 +710,7 @@ MonoBehaviour:
   MaxStep: 100
   duration: 30
   repottingFrequency: 15
+  plantVisual: {fileID: 0}
   PlantSimulator: {fileID: 1232734550}
 --- !u!114 &796373982
 MonoBehaviour:
@@ -731,12 +725,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 6
+    VectorObservationSize: 10
     NumStackedVectorObservations: 1
     m_ActionSpec:
-      m_NumContinuousActions: 0
-      BranchSizes: 03000000
-    VectorActionSize: 03000000
+      m_NumContinuousActions: 3
+      BranchSizes: 0300000002000000
+    VectorActionSize: 
     VectorActionDescriptions: []
     VectorActionSpaceType: 0
     hasUpgradedBrainParametersWithActionSpec: 1
@@ -953,6 +947,7 @@ MonoBehaviour:
   MaxStep: 100
   duration: 30
   repottingFrequency: 15
+  plantVisual: {fileID: 0}
   PlantSimulator: {fileID: 1232734550}
 --- !u!114 &891298302
 MonoBehaviour:
@@ -967,12 +962,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 6
+    VectorObservationSize: 10
     NumStackedVectorObservations: 1
     m_ActionSpec:
-      m_NumContinuousActions: 0
-      BranchSizes: 03000000
-    VectorActionSize: 03000000
+      m_NumContinuousActions: 3
+      BranchSizes: 0300000002000000
+    VectorActionSize: 
     VectorActionDescriptions: []
     VectorActionSpaceType: 0
     hasUpgradedBrainParametersWithActionSpec: 1
@@ -1129,6 +1124,7 @@ MonoBehaviour:
   MaxStep: 100
   duration: 30
   repottingFrequency: 15
+  plantVisual: {fileID: 0}
   PlantSimulator: {fileID: 1232734550}
 --- !u!114 &995253911
 MonoBehaviour:
@@ -1143,12 +1139,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 6
+    VectorObservationSize: 10
     NumStackedVectorObservations: 1
     m_ActionSpec:
-      m_NumContinuousActions: 0
-      BranchSizes: 03000000
-    VectorActionSize: 03000000
+      m_NumContinuousActions: 3
+      BranchSizes: 0300000002000000
+    VectorActionSize: 
     VectorActionDescriptions: []
     VectorActionSpaceType: 0
     hasUpgradedBrainParametersWithActionSpec: 1
@@ -1206,7 +1202,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantSimulatorController
   currPlant: {fileID: 11400000, guid: 74371385ae08fd94e806a2d8faacffb2, type: 2}
-  plantVisual: {fileID: 226338274}
+  plantVisual: {fileID: 0}
   DebugDisplay: {fileID: 700464408}
 --- !u!4 &1232734552
 Transform:
@@ -1275,6 +1271,7 @@ MonoBehaviour:
   MaxStep: 100
   duration: 30
   repottingFrequency: 15
+  plantVisual: {fileID: 0}
   PlantSimulator: {fileID: 1232734550}
 --- !u!114 &1263897435
 MonoBehaviour:
@@ -1289,12 +1286,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 6
+    VectorObservationSize: 10
     NumStackedVectorObservations: 1
     m_ActionSpec:
-      m_NumContinuousActions: 0
-      BranchSizes: 03000000
-    VectorActionSize: 03000000
+      m_NumContinuousActions: 3
+      BranchSizes: 0300000002000000
+    VectorActionSize: 
     VectorActionDescriptions: []
     VectorActionSpaceType: 0
     hasUpgradedBrainParametersWithActionSpec: 1
@@ -1374,6 +1371,7 @@ MonoBehaviour:
   MaxStep: 100
   duration: 30
   repottingFrequency: 15
+  plantVisual: {fileID: 0}
   PlantSimulator: {fileID: 1232734550}
 --- !u!114 &1547305219
 MonoBehaviour:
@@ -1388,12 +1386,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 6
+    VectorObservationSize: 10
     NumStackedVectorObservations: 1
     m_ActionSpec:
-      m_NumContinuousActions: 0
-      BranchSizes: 03000000
-    VectorActionSize: 03000000
+      m_NumContinuousActions: 3
+      BranchSizes: 0300000002000000
+    VectorActionSize: 
     VectorActionDescriptions: []
     VectorActionSpaceType: 0
     hasUpgradedBrainParametersWithActionSpec: 1
@@ -1473,6 +1471,7 @@ MonoBehaviour:
   MaxStep: 100
   duration: 30
   repottingFrequency: 15
+  plantVisual: {fileID: 0}
   PlantSimulator: {fileID: 1232734550}
 --- !u!114 &1699307320
 MonoBehaviour:
@@ -1487,12 +1486,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 6
+    VectorObservationSize: 10
     NumStackedVectorObservations: 1
     m_ActionSpec:
-      m_NumContinuousActions: 0
-      BranchSizes: 03000000
-    VectorActionSize: 03000000
+      m_NumContinuousActions: 3
+      BranchSizes: 0300000002000000
+    VectorActionSize: 
     VectorActionDescriptions: []
     VectorActionSpaceType: 0
     hasUpgradedBrainParametersWithActionSpec: 1

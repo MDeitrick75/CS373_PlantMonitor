@@ -3,6 +3,7 @@ using System;
 using Unity.MLAgents;
 using Unity.MLAgents.Actuators;
 using Unity.MLAgents.Sensors;
+using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 
 public class PlantCaretakerAgent : Agent
@@ -78,13 +79,43 @@ public class PlantCaretakerAgent : Agent
 
                 break;
         }
+
+        // set direct or indirect light
+        if (act[1] == 0)
+        {
+            SimRef.environment.bIndirectLight = false;
+        }
+        else if (act[1] == 1)
+        {
+            SimRef.environment.bIndirectLight = true;
+        }
+    }
+
+    private const float MIN_TEMP = 32.0f;
+    private const float MAX_TEMP = 100.0f;
+    private void AdjustEnvironment(ActionSegment<float> act)
+    {
+        var action = act;
+
+        // Adjust light intensity
+        SimRef.environment.lightIntensity = Mathf.Clamp01((action[0] + 1.0f) * 0.5f);
+
+        // Adjust tempurature
+        SimRef.environment.tempurature = Mathf.Lerp(MIN_TEMP, MAX_TEMP,
+            Mathf.Clamp01((action[1] + 1.0f) * 0.5f));
+
+        // Adjust Humidity
+        SimRef.environment.humidity = Mathf.Clamp01((action[2] + 1.0f) * 0.5f);
     }
 
     private int dayCount = 0;
 
     public override void OnActionReceived(ActionBuffers actions)
     {
-        // take an action
+        // adjust the environment
+        AdjustEnvironment(actions.ContinuousActions);
+
+        // try and care for the plant
         NuturePlant(actions.DiscreteActions);
 
         // move on to the next day
@@ -127,14 +158,14 @@ public class PlantCaretakerAgent : Agent
         sensor.AddObservation(testPlant.state.currPlantWetness);
         sensor.AddObservation(testPlant.state.currStoredWater);
 
-        //sensor.AddObservation(Mathf.Clamp01((float)ticksSinceLastRepot / Mathf.Max(1, repottingFrequency)));
+        var environment = SimRef.GetEnvironment();
 
-        //var environment = SimRef.GetEnvironment();
+        sensor.AddObservation(environment.lightIntensity);
+        sensor.AddObservation(environment.bIndirectLight ? 1f : 0f);
 
-        //sensor.AddObservation(environment.lightIntensity);
-        //sensor.AddObservation(environment.bIndirectLight ? 1f : 0f);
-        //sensor.AddObservation(environment.tempurature/100f);
-        //sensor.AddObservation(environment.humidity);
+        sensor.AddObservation(Mathf.InverseLerp(MIN_TEMP, MAX_TEMP, environment.tempurature)); // normalize the temp
+
+        sensor.AddObservation(environment.humidity);
     }
 
     public override void Heuristic(in ActionBuffers actionsOut)
