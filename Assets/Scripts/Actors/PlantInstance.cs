@@ -58,9 +58,6 @@ public class PlantInstance : MonoBehaviour
         if (leafRenderer != null && data.leafSprite != null)
             leafRenderer.sprite = data.leafSprite;
 
-        statusText.color = Color.white;
-        statusText.text = "[ ]";
-
         UpdateVisuals();
     }
 
@@ -97,6 +94,12 @@ public class PlantInstance : MonoBehaviour
     {
         statusText.color = Color.red;
         statusText.text = "[X]";
+    }
+
+    public void ResetState()
+    {
+        statusText.color = Color.white;
+        statusText.text = "[ ]";
     }
 
     private void UpdateVisuals()

@@ -57,6 +57,7 @@ public class PlantCaretakerAgent : Agent
     {
         testPlant = new PlantBehavior();
         SimRef.ResetSimulator(ref testPlant, plantVisual);
+        plantVisual.ResetState();
 
         // Reset counters
         dayCount = 0;
